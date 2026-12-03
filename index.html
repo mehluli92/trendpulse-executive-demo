@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrendPulse Industrial | Supreme Brands</title>
+<meta name="theme-color" content="#00d36c">
+<style>
+:root{color-scheme:light;--brand:#00d36c;--ink:#142b21;--muted:#52655a;--line:#dce7df;--paper:#f4f8f5;--deep:#173e2d;--green:#126140;--white:#fff;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink)}[hidden]{display:none!important}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #15854a;outline-offset:3px}
+.layout{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100dvh}.sidebar{display:flex;flex-direction:column;gap:25px;background:var(--paper);border-right:1px solid var(--line);padding:27px 19px}.brand{display:flex;align-items:center;gap:10px;font-size:1.24rem;font-weight:820;letter-spacing:-.045em}.brand small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.62rem;font-weight:720;color:var(--muted)}.mark{display:block;flex:none;width:40px;height:40px;border-radius:11px;overflow:hidden}.mark svg{width:100%;height:100%;display:block}.site{border-top:1px solid var(--line);padding:13px 6px 0;color:var(--muted);font-size:.84rem}.site strong{display:block;color:var(--ink);font-size:.94rem}.sidebar button{width:100%;text-align:left;display:flex;justify-content:space-between}.sidebar .foot{margin-top:auto;color:var(--muted);font-size:.79rem;padding:0 6px}
+main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px clamp(12px,4vw,52px);border-bottom:1px solid var(--line)}.topbar strong{font-size:.93rem}.badge{display:inline-flex;align-items:center;font-size:.76rem;font-weight:680;padding:4px 9px;border-radius:99px;color:#27553b;background:#e9f5ed}.chat{overflow:auto;overscroll-behavior:contain;min-width:0}.thread{width:min(100%,850px);margin:auto;padding:clamp(25px,5vw,56px) clamp(16px,4vw,36px) 28px}.intro{margin-bottom:25px}.intro .mark{width:46px;height:46px;margin-bottom:14px}.intro h1{font-size:clamp(1.75rem,4vw,3.1rem);letter-spacing:-.06em;line-height:1.06;margin:0 0 9px}.intro p{margin:0;color:var(--muted)}
+.prompts{display:grid;gap:8px;margin:20px 0 10px}.prompt{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:15px;width:100%;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:10px 13px;background:white;font-weight:580;font-size:.92rem}.prompt:hover{background:#e9faef;border-color:#95d6ae}.prompt span{color:var(--green);font-size:.77rem;white-space:nowrap}
+.turn{margin:21px 0 25px}.question{background:#eafbF0;border:1px solid #d7efe1;border-radius:15px 15px 4px 15px;margin:0 0 18px auto;padding:10px 14px;width:fit-content;max-width:88%;overflow-wrap:anywhere}.reply{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px}.reply .mark{width:30px;height:30px;border-radius:8px}.sender{display:block;font-size:.84rem;font-weight:790;margin:3px 0 5px}.response p{margin:0 0 10px}.response h2{font-size:1rem;letter-spacing:-.015em;margin:0 0 4px}.response .meta{color:var(--muted);font-size:.82rem}.evidence{border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:11px;background:#fff}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.metric{min-width:0;background:var(--paper);padding:12px;border-radius:10px}.metric strong{font-size:1.26rem;display:block;letter-spacing:-.03em}.metric span{display:block;color:var(--muted);font-size:.83rem}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.button{background:var(--brand);border:1px solid #00ae5a;color:#06351e;padding:8px 11px;border-radius:9px;font-size:.87rem;font-weight:740}.button:hover{background:#8aebaf}.button.ghost{border-color:var(--line);background:#fff;color:var(--deep)}.button.ghost:hover{background:#e9f7ed}
+.chart{overflow:auto;margin:10px 0}.chart-grid{min-width:515px;display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:6px 9px}.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.73rem}.label{font-size:.76rem}.lane{height:22px;position:relative;background:#f0f5f1;border-radius:4px}.run,.full,.stop{height:10px;top:6px;border-radius:4px;position:absolute;background:#18a25e}.full{background:#4c7096}.stop{background:#bc6628}.report-data{margin:10px 0;border-block:1px solid var(--line);padding:7px 0;font-size:.86rem}.report-data div{display:flex;gap:8px;justify-content:space-between;padding:2px 0}.report-data dt{color:var(--muted)}.report-data dd{margin:0;text-align:right;font-weight:650}.report-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.pending{background:#fff1d7;color:#76480e}.result{font-size:.87rem;color:var(--green);margin:9px 0 0!important}
+.composer-wrap{padding:10px clamp(16px,4vw,36px) max(12px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid #edf1ee}.composer{width:min(100%,778px);margin:auto;display:flex;align-items:flex-end;gap:8px;border:1px solid #c7d9ce;box-shadow:0 4px 16px #0f34200a;border-radius:15px;padding:7px}.composer textarea{resize:none;min-width:0;flex:1;min-height:39px;max-height:90px;padding:7px;border:0;background:white;color:var(--ink)}.composer .button{min-height:40px}.composer-note{width:min(100%,778px);margin:5px auto 0;color:var(--muted);font-size:.75rem;text-align:center}
+@media(max-width:710px){.layout{grid-template-columns:1fr}.sidebar{flex-direction:row;align-items:center;gap:10px;padding:9px 13px;border-bottom:1px solid var(--line);border-right:0}.brand{font-size:1.03rem}.brand .mark{width:30px;height:30px;border-radius:7px}.sidebar .site,.sidebar .foot{display:none}.sidebar button{width:auto;margin-left:auto}main{height:calc(100dvh - 55px)}.topbar{padding:8px 13px}.reply{grid-template-columns:25px minmax(0,1fr);gap:8px}.reply .mark{height:25px;width:25px}.thread{padding:20px 13px}.prompt span{display:none}}
+</style>
+</head>
+<body>
+<template id="brand-mark"><span class="mark" aria-hidden="true"><svg viewBox="0 0 1200 1200"><path fill="#00d36c" d="M0 0h1200v1200H0z"/><path fill="#fff" d="M177 173h197l230 251H177zm427 0h419v854H778V598l-426 429-176-181 428-422z"/></svg></span></template>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span data-brand></span><span>TrendPulse<small>Industrial</small></span></div>
+  <div class="site"><strong>Supreme Brands</strong>Packaging pilot</div>
+  <button id="reset" class="button ghost" type="button">New conversation <span aria-hidden="true">+</span></button>
+  <p class="foot">Executive walkthrough<br>Illustrative production data</p>
+</aside>
+<main>
+  <div class="topbar"><strong>Packaging operations assistant</strong><span class="badge">Interactive prototype</span></div>
+  <div class="chat" id="chat">
+    <div class="thread">
+      <div class="intro">
+        <span data-brand></span><h1>Ask TrendPulse</h1>
+        <p>Review yesterday’s packaging performance, trace a stoppage, or approve a drafted report.</p>
+        <div class="prompts" aria-label="Suggested morning questions">
+          <button class="prompt" data-topic="brief">Did we hit yesterday’s targets for good output per hour and first-pass yield?<span aria-hidden="true">Performance</span></button>
+          <button class="prompt" data-topic="loss">Which stoppages, bottlenecks, or defects caused the biggest losses, and what does the evidence suggest caused them?<span aria-hidden="true">Evidence</span></button>
+          <button class="prompt" data-topic="action">What should we fix first today, and how much production time, output, or cost could we recover?<span aria-hidden="true">Next action</span></button>
+        </div>
+      </div>
+      <div id="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="composer-wrap">
+    <form id="composer" class="composer">
+      <textarea id="question" rows="1" maxlength="400" aria-label="Ask a packaging question" placeholder="Ask about yield, micro-stops, or today’s report…"></textarea>
+      <button class="button" type="submit">Send</button>
+    </form>
+    <p class="composer-note">Sample responses · Acumatica approval is simulated</p>
+  </div>
+</main>
+</div>
+
+<template id="brief">
+  <p><strong>Both measures missed target yesterday.</strong> Good output was 240 packs per hour below target, and first-pass yield was 1.1 percentage points below target. Wrapper micro-stops were the largest recorded downtime loss.</p>
+  <div class="metrics">
+    <div class="metric"><span>Good output per hour</span><strong>4,560 packs/hr</strong><span>Target 4,800 packs/hr</span></div>
+    <div class="metric"><span>First-pass yield</span><strong>96.4%</strong><span>Target 97.5%</span></div>
+  </div>
+  <div class="actions"><button class="button ghost" data-ask="loss">Show the largest loss</button></div>
+</template>
+<template id="loss">
+  <p><strong>Wrapper micro-stops were the largest recorded downtime loss.</strong> There were 12 stops totaling 18 minutes. The transfer buffer was full before 8 stops, suggesting the wrapper may have been waiting for downstream packaging to clear.</p>
+  <div class="evidence">
+    <h2>PLC event timeline</h2>
+    <p class="meta">Five-minute sample · Plant local time</p>
+    <div class="chart" tabindex="0" role="region" aria-label="PLC event timeline. The buffer filled before the wrapper stopped at 10:11:05 and again at 10:13:25.">
+      <div class="chart-grid" aria-hidden="true">
+        <span></span><div class="axis"><span>10:10</span><span>10:11</span><span>10:12</span><span>10:13</span><span>10:14</span><span>10:15</span></div>
+        <span class="label">Wrapper running</span><div class="lane"><i class="run" style="left:0;width:21.67%"></i><i class="run" style="left:32%;width:36.33%"></i><i class="run" style="left:82%;width:18%"></i></div>
+        <span class="label">Buffer full</span><div class="lane"><i class="full" style="left:15%;width:17%"></i><i class="full" style="left:61.67%;width:20.33%"></i></div>
+        <span class="label">Wrapper stopped</span><div class="lane"><i class="stop" style="left:21.67%;width:10.33%"></i><i class="stop" style="left:68.33%;width:13.67%"></i></div>
+      </div>
+    </div>
+    <p class="meta">The buffer filled before both stops in this window. The line team can inspect the discharge transfer to confirm why it filled.</p>
+  </div>
+  <div class="actions"><button class="button ghost" data-ask="action">What should we check first?</button></div>
+</template>
+<template id="action">
+  <p><strong>Check the wrapper discharge transfer first.</strong> Ask the packaging engineer to watch what happens when the buffer fills on the next run. Avoiding one third of yesterday’s wrapper stop time would recover <strong>about 6 minutes per day</strong> under similar conditions.</p>
+  <div class="actions"><button class="button ghost" data-ask="report">Open the drafted production report</button></div>
+</template>
+<template id="report">
+  <p>I’ve prepared yesterday’s production report for supervisor review.</p>
+  <div class="evidence approval">
+    <div class="report-heading"><h2>Daily production report</h2><span class="badge pending" data-status>Awaiting approval</span></div>
+    <p class="meta">Destination · Acumatica ERP</p>
+    <dl class="report-data"><div><dt>Good output</dt><dd>4,560 packs/hr</dd></div><div><dt>First-pass yield</dt><dd>96.4%</dd></div><div><dt>Wrapper micro-stops</dt><dd>12 events · 18 min</dd></div></dl>
+    <p class="meta">Recommended follow-up · Check the wrapper discharge transfer.</p>
+    <div class="actions" data-controls><button class="button" data-decision="approved">Approve and send to Acumatica</button><button class="button ghost" data-decision="rejected">Reject report</button></div>
+    <p class="result" data-result hidden></p>
+  </div>
+</template>
+<template id="fallback">
+  <p>This walkthrough covers yesterday’s performance, wrapper stoppages, today’s first action, and report approval. Which would you like to review?</p>
+  <div class="actions"><button class="button ghost" data-ask="brief">Performance</button><button class="button ghost" data-ask="loss">Loss evidence</button><button class="button ghost" data-ask="action">Recommended action</button><button class="button ghost" data-ask="report">Draft report</button></div>
+</template>
+<script>
+const brand = document.getElementById('brand-mark');
+const messages = document.getElementById('messages');
+const chat = document.getElementById('chat');
+const question = document.getElementById('question');
+const topics = Object.fromEntries(Array.from(document.querySelectorAll('[data-topic]'), button => [button.dataset.topic, button.firstChild.textContent.trim()]));
+topics.report = 'Show me the drafted production report.';
+let reportDecision = '';
+
+document.querySelectorAll('[data-brand]').forEach(slot => slot.replaceWith(brand.content.cloneNode(true)));
+
+function inferTopic(text) {
+  if (/report|acumatica|approv|reject/i.test(text)) return 'report';
+  if (/fix|recommend|recover|should we|what.*first|next action|what.*check|today.*do/i.test(text)) return 'action';
+  if (/stop|jam|congestion|bottleneck|loss|cause|happen|evidence|timeline|defect|\bwhy\b/i.test(text)) return 'loss';
+  if (/target|yield|output|performance|brief|yesterday|throughput/i.test(text)) return 'brief';
+  return 'fallback';
+}
+
+function syncReportCards() {
+  messages.querySelectorAll('.approval').forEach(card => {
+    if (!reportDecision) return;
+    const approved = reportDecision === 'approved';
+    const badge = card.querySelector('[data-status]');
+    badge.textContent = approved ? 'Approved · Simulated' : 'Rejected · For revision';
+    badge.classList.remove('pending');
+    card.querySelector('[data-controls]').hidden = true;
+    const result = card.querySelector('[data-result]');
+    result.hidden = false;
+    result.textContent = approved
+      ? 'Submission to Acumatica simulated.'
+      : 'Returned for revision. The report stays out of Acumatica.';
+  });
+}
+
+function addTurn(text, topic) {
+  const turn = document.createElement('article');
+  turn.className = 'turn';
+  const prompt = document.createElement('p');
+  prompt.className = 'question';
+  prompt.textContent = text;
+  prompt.setAttribute('aria-label', 'You: ' + text);
+
+  const reply = document.createElement('div');
+  reply.className = 'reply';
+  const answer = document.createElement('div');
+  answer.className = 'response';
+  const sender = document.createElement('strong');
+  sender.className = 'sender';
+  sender.textContent = 'TrendPulse';
+  answer.append(sender, document.getElementById(topic).content.cloneNode(true));
+  reply.append(brand.content.cloneNode(true), answer);
+  turn.append(prompt, reply);
+  messages.append(turn);
+  syncReportCards();
+  turn.scrollIntoView({block: 'start'});
+}
+
+document.getElementById('composer').addEventListener('submit', event => {
+  event.preventDefault();
+  const text = question.value.trim();
+  if (!text) return;
+  question.value = '';
+  addTurn(text, inferTopic(text));
+  question.focus({preventScroll: true});
+});
+question.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    event.currentTarget.form.requestSubmit();
+  }
+});
+document.querySelectorAll('[data-topic]').forEach(button => button.addEventListener('click', () => addTurn(topics[button.dataset.topic], button.dataset.topic)));
+messages.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {ask, decision} = button.dataset;
+  if (ask) addTurn(topics[ask], ask);
+  if (decision && !reportDecision) {
+    reportDecision = decision;
+    const card = button.closest('.approval');
+    syncReportCards();
+    const result = card.querySelector('[data-result]');
+    result.tabIndex = -1;
+    result.focus({preventScroll: true});
+  }
+});
+document.getElementById('reset').addEventListener('click', () => {
+  messages.replaceChildren();
+  reportDecision = '';
+  chat.scrollTop = 0;
+  question.value = '';
+  question.focus({preventScroll: true});
+});
+</script>
+</body>
+</html>
